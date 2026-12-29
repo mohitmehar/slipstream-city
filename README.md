@@ -2,6 +2,10 @@
 
 A 3D endless runner that plays in the browser. You fly a winged courier into the screen through a twilight megacity, shifting between a three by three grid of lanes to slip through energy gates, dodge cargo haulers and strike beams, and collect gold shards.
 
+**Coded and contributed by Mohit Jain, with help from Claude.**
+
+Trailer: [media/slipstream-city-trailer.mp4](media/slipstream-city-trailer.mp4)
+
 The whole game is one file, `index.html`. Open it in a current browser, or host the repo with GitHub Pages.
 
 ## How to play
@@ -39,7 +43,8 @@ python3 build.py
 
 - Built with [three.js](https://threejs.org/) r128 (MIT licence), loaded from a CDN.
 - Fonts: Oxanium and Share Tech Mono from Google Fonts (SIL Open Font Licence).
-- All models, textures and sounds are generated in code. The game was written with Claude.
+- All models, textures and sounds are generated in code.
+- Coded and contributed by Mohit Jain, with help from Claude (Anthropic).
 
 ## Licence
 
