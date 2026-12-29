@@ -2066,7 +2066,10 @@ function alertMsg(text, secs, good, pri, sub) {
   var a = $('alert'); $('alertMain').textContent = text; $('alertSub').textContent = sub || ''; a.classList.toggle('good', !!good); a.classList.add('on'); alertT = secs; alertPri = pri;
 }
 function pop(text) { var p = $('pop'); p.textContent = text; p.classList.add('on'); popT = 1.0; }
+var rollT = -1, rollTurns = 1, rollDir = 1, prevC = 1, prevR = 1, lastDC = 1;
+function heroRoll(turns) { if (rollT >= 0) return; rollT = 0; rollTurns = turns || 1; rollDir = lastDC < 0 ? -1 : 1; }   // a barrel roll; the camera stays level
 function bonus(n, label) {
+  heroRoll(1);
   shards += n * mult; run.close++; $('cells').textContent = shards; pop('+' + n * mult + ' ' + label); beep('triangle', 880, 1320, 0.09, 0.05);
 }
 function setSector(i, quiet) {
@@ -2084,7 +2087,7 @@ function reset() {
   for (i = 0; i < haulers.length; i++) { haulers[i].on = false; haulers[i].g.visible = false; }
   for (i = 0; i < beams.length; i++) beamOff(beams[i]);
   for (i = 0; i < NS; i++) sOn[i] = 0;
-  pilot.group.rotation.set(0, 0, 0); pilot.group.visible = true; flash.material.opacity = 0;
+  pilot.group.rotation.set(0, 0, 0); pilot.group.visible = true; flash.material.opacity = 0; rollT = -1; prevC = 1; prevR = 1;
   $('dist').firstChild.nodeValue = '0'; $('cells').textContent = '0'; $('mult').textContent = 'x1'; $('pu').textContent = ''; $('pop').classList.remove('on');
   $('overPanel').classList.remove('on'); $('alert').classList.remove('on'); alertT = 0; showBest();
   setSector(0, true); setSuit(0); tierAt(0); fillMissions(); renderMissions($('startMissions')); $('startRank').textContent = rankLine();
@@ -2223,6 +2226,7 @@ function move(dc, dr) {
   if (state !== 'play' || paused) return;
   var nc = clamp(cc + dc, 0, 2), nr = clamp(cr + dr, 0, 2);
   if (nc === cc && nr === cr) return;
+  prevC = cc; prevR = cr; if (dc) lastDC = dc;
   cc = nc; cr = nr; lastMoveT = time; beep('triangle', dr > 0 ? 520 : dr < 0 ? 300 : 400, dr > 0 ? 760 : dr < 0 ? 200 : 460, 0.07, 0.035);
 }
 function togglePause() {
@@ -2310,6 +2314,10 @@ function update(dt) {
   if (state !== 'dead') { px += (tx - px) * ease; py += (ty - py) * ease; if (state === 'ready') py += Math.sin(time * 1.7) * 0.004; }
   else { vyDead -= 20 * dt; py += vyDead * dt; pilot.group.rotation.x += dt * 5; pilot.group.rotation.z += dt * 3.2; if (py < -40) pilot.group.visible = false; }
   pilot.group.position.set(px, py, 0);
+  if (rollT >= 0 && state !== 'dead') {
+    rollT += dt; var rp = clamp(rollT / (0.5 * rollTurns), 0, 1), re = rp * rp * (3 - 2 * rp);
+    pilot.group.rotation.z = -rollDir * Math.PI * 2 * rollTurns * re; if (rp >= 1) { rollT = -1; pilot.group.rotation.z = 0; }
+  }
   pilotState.time = time; pilotState.alive = state !== 'dead';
   pilotState.bank = clamp((tx - px) / 1.6, -1, 1); pilotState.pitch = clamp((ty - py) / 1.4, -1, 1);
   pilotState.boost = state === 'dead' ? 0 : clamp(0.45 + (speed - 22) / 60 + Math.abs(pilotState.bank) * 0.2 + Math.max(0, pilotState.pitch) * 0.3, 0, 1);
@@ -2342,6 +2350,7 @@ function update(dt) {
       var ns = Math.min(SUITS.length - 1, (nextMile / 1000) | 0), up = ns !== suit; if (up) setSuit(ns);
       alertMsg(nextMile + ' m  ' + SECTORS[sector].n, 2.8, true, 3, up ? 'Suit upgrade: ' + SUITS[ns].n : 'Sector ' + ((nextMile / 1000) | 0) + ' cleared');
       for (k = 0; k < 30; k++) spark(px, py, 0, rnd(-7, 7), rnd(-5, 8), rnd(-1, 9), rnd(0.5, 1.1));
+      heroRoll(2);
       beep('sine', 660, 990, 0.25, 0.05); setTimeout(function () { beep('sine', 990, 1320, 0.3, 0.05); }, 160);
       for (k = 0; k < 20; k++) spark(px, py, 0, rnd(-5, 5), rnd(-2, 7), rnd(2, 10), rnd(0.4, 0.9));
       nextMile += 1000;
@@ -2372,6 +2381,7 @@ function update(dt) {
     var h = haulers[i]; if (!h.on) continue;
     h.z += dz * 1.12; h.g.position.set(LX[h.c], LY[h.r], h.z);
     if (state === 'play' && h.z > -0.4 && h.z - HAUL_LEN < 0.8 && blockedAt(h.c, h.r)) die('hauler');
+    if (state === 'play' && !h.left && h.z > -0.4) { h.left = true; if (h.c === prevC && h.r === prevR && time - lastMoveT < 0.4 && !blockedAt(h.c, h.r)) bonus(10, 'graze'); }
     if (state === 'play' && !meta.seenHauler && h.z > -160) { meta.seenHauler = 1; saveMeta(); alertMsg('Hauler: clear its lane', 2, false, 1); }
     if (h.z - HAUL_LEN > Z_GONE) { h.on = false; h.g.visible = false; }
   }
