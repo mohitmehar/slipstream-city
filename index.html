@@ -36,10 +36,19 @@ button:focus-visible{outline:2px solid rgb(var(--ion));outline-offset:2px}
   clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
   font:400 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .chip:hover{background:rgba(var(--ion),.16)}
-#alert{position:absolute;top:calc(74px + env(safe-area-inset-top));left:0;right:0;text-align:center;font:400 14px/1 var(--mono);letter-spacing:.22em;
-  text-transform:uppercase;color:var(--hazard);text-shadow:0 0 14px rgba(255,90,42,.6);opacity:0;transition:opacity .15s}
-#alert.on{opacity:1}
-#alert.good{color:rgb(var(--ion));text-shadow:0 0 14px rgba(var(--ion),.6)}
+#alert{position:absolute;top:calc(92px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) scale(.88);display:grid;gap:7px;justify-items:center;
+  max-width:calc(100% - 32px);box-sizing:border-box;padding:13px 30px 12px;background:rgba(5,7,20,.86);border-top:2px solid var(--hazard);border-bottom:2px solid var(--hazard);
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);opacity:0;transition:opacity .18s,transform .18s cubic-bezier(.2,1.5,.4,1)}
+#alert.on{opacity:1;transform:translateX(-50%) scale(1)}
+#alert.good{border-color:rgb(var(--ion))}
+#alertMain{font:700 28px/1.1 var(--display);letter-spacing:.1em;text-transform:uppercase;text-align:center;color:var(--hazard);text-shadow:0 0 18px rgba(255,90,42,.7)}
+#alert.good #alertMain{color:rgb(var(--ion));text-shadow:0 0 18px rgba(var(--ion),.7)}
+#alertSub{font:400 13px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--ink)}
+#alertSub:empty{display:none}
+#status{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 2 * clamp(170px,36vmin,250px))}
+#status span{padding:9px 16px;background:rgba(5,7,20,.86);border:1px solid rgb(var(--ion));color:rgb(var(--ion));font:700 16px/1 var(--display);letter-spacing:.12em;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);font-variant-numeric:tabular-nums}
+#status span.ev{border-color:var(--gold);color:var(--gold)}
 .pad{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:12px;pointer-events:auto}
 #padL{left:calc(20px + env(safe-area-inset-left))}
 #padR{right:calc(20px + env(safe-area-inset-right));flex-direction:column}
@@ -82,7 +91,7 @@ kbd{font:400 12px/1 var(--mono);border:1px solid var(--line);border-radius:4px;p
 .panel{max-height:calc(100% - 24px);overflow:auto}
 @keyframes hintPulse{0%,100%{opacity:.92;transform:scale(1)}50%{opacity:1;transform:scale(1.12);filter:brightness(1.6)}}
 .hold.hint{animation:hintPulse .7s ease-in-out infinite}
-@media (max-width:560px){#dist{font-size:36px}.read{top:calc(66px + env(safe-area-inset-top))}.panel h1{font-size:30px}#alert{top:calc(150px + env(safe-area-inset-top))}}
+@media (max-width:560px){#dist{font-size:36px}.read{top:calc(66px + env(safe-area-inset-top))}.panel h1{font-size:30px}#alert{top:calc(150px + env(safe-area-inset-top));padding:10px 18px}#alertMain{font-size:19px}#status span{font-size:13px;padding:7px 11px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -102,7 +111,8 @@ kbd{font:400 12px/1 var(--mono);border:1px solid var(--line);border-radius:4px;p
     <button class="chip" id="btnSound" data-ui tabindex="-1" title="Sound on or off (M)">SND on</button>
     <button class="chip" id="btnPause" data-ui tabindex="-1" title="Pause (P)" aria-label="Pause">II</button>
   </div>
-  <div id="alert"></div>
+  <div id="alert"><div id="alertMain"></div><div id="alertSub"></div></div>
+  <div id="status"></div>
   <div class="pad" id="padL">
     <button class="hold" id="bLeft" data-ui tabindex="-1" aria-label="Move left"><span>Left</span></button>
     <button class="hold" id="bRight" data-ui tabindex="-1" aria-label="Move right"><span>Right</span></button>
@@ -116,7 +126,7 @@ kbd{font:400 12px/1 var(--mono);border:1px solid var(--line);border-radius:4px;p
 <div class="panel on" id="startPanel">
   <div class="micro">Courier run 07</div>
   <h1>Slipstream City</h1>
-  <p>Fly the skyway on a three by three grid. Use the four buttons to shift lanes and slip through the open cells in each energy gate. Keep clear of cargo haulers and strike beams, and follow the gold shards: they lead to an open cell in the next gate. Green outlines show the open cells. Every 1,000 m opens a new sector, and surprise events and power-ups turn up along the way.</p>
+  <p>Fly the skyway on a three by three grid. Use the four buttons to shift lanes and slip through the open cells in each energy gate. Keep clear of cargo haulers and strike beams, and follow the gold shards: they lead to an open cell in the next gate. Green outlines show the open cells. Every 1,000 m opens a new sector and upgrades your suit, and surprise events and power-ups turn up along the way.</p>
   <p><kbd>Arrows</kbd> or <kbd>WASD</kbd> move &nbsp; <kbd>P</kbd> pause &nbsp; <kbd>G</kbd> graphics &nbsp; <kbd>M</kbd> sound</p>
   <div class="micro" id="startRank"></div>
   <div class="missions" id="startMissions"></div>
@@ -722,7 +732,7 @@ function buildPilot(THREE, col, hot) {
   }
 
   update(0.016, { time: 0, bank: 0, pitch: 0, boost: 0.5, alive: true });
-  return { group: group, update: update, nozzles: nozzles };
+  return { group: group, update: update, nozzles: nozzles, mats: M, glowV: baseGlowV, glowC: baseGlowC };
 }
 
 </script>
@@ -1798,6 +1808,40 @@ var puRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.05, 6, 28), puMat);
 puMesh.visible = false; scene.add(puMesh);
 var bubble = new THREE.Mesh(new THREE.SphereGeometry(1.75, 24, 16), new THREE.MeshBasicMaterial({ color: hot(0.2, 1.0, 1.4), transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false }));
 bubble.visible = false; scene.add(bubble);
+var aura = new THREE.Mesh(new THREE.RingGeometry(2.0, 2.14, 48), new THREE.MeshBasicMaterial({ color: PU_MAGNET.clone(), transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+aura.visible = false; scene.add(aura);
+
+// ---------- suit upgrades: each milestone recolours the hero and bolts on more flight gear ----------
+var SUITS = [
+  { n: 'Courier suit', pearl: 0xe8ebf3, metal: 0.08, rough: 0.34, accent: 0x4a2cff, glowV: [0.85, 0.5, 3.0], glowC: [0.3, 2.3, 2.9], wing: 0xffffff, trail: [0.25, 1.5, 2.2] },
+  { n: 'Aurora rig',   pearl: 0xd9f7ec, metal: 0.15, rough: 0.30, accent: 0x10e0a0, glowV: [0.3, 2.7, 1.5], glowC: [0.3, 2.8, 1.9], wing: 0xc8ffe8, trail: [0.2, 2.1, 1.2] },
+  { n: 'Nova rig',     pearl: 0x2b2e3c, metal: 0.65, rough: 0.28, accent: 0xff2fa8, glowV: [2.9, 0.4, 1.9], glowC: [2.8, 0.9, 2.3], wing: 0xffc8ea, trail: [2.1, 0.5, 1.7] },
+  { n: 'Chrome rig',   pearl: 0xf4f6fa, metal: 1.00, rough: 0.10, accent: 0x9fdcff, glowV: [1.3, 1.9, 3.0], glowC: [1.7, 2.5, 3.0], wing: 0xeaf4ff, trail: [1.4, 1.9, 2.4] },
+  { n: 'Apex rig',     pearl: 0x12131a, metal: 0.90, rough: 0.18, accent: 0xffffff, glowV: [2, 2, 2],       glowC: [2.4, 2.4, 2.6], wing: 0xffffff, trail: [2, 2, 2] }
+];
+var suit = 0, gearMat = new THREE.MeshBasicMaterial({ color: hot(0.3, 2.3, 2.9) }), gear = new THREE.Group(), tmpCol = new THREE.Color();
+var ringA = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.028, 8, 56), gearMat); ringA.position.set(0, 0.05, 0.6);
+var ringB = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.022, 8, 56), gearMat); ringB.position.set(0, 0.05, 0.6);
+var orbs = [];
+for (var oi = 0; oi < 4; oi++) { var orb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), gearMat); orbs.push(orb); gear.add(orb); }
+gear.add(ringA, ringB); pilot.group.add(gear);
+function setTrail(c) {
+  for (var r = 0; r < 2; r++) for (var i = 0; i < TN; i++) {
+    var f = Math.pow(1 - i / (TN - 1), 1.6), o = (r * TN + i) * 6;
+    for (var k = 0; k < 2; k++) { trailCol[o + k * 3] = c[0] * f; trailCol[o + k * 3 + 1] = c[1] * f; trailCol[o + k * 3 + 2] = c[2] * f; }
+  }
+  trailGeo.attributes.color.needsUpdate = true;
+}
+function setSuit(i) {
+  suit = i; var S = SUITS[i], m = pilot.mats;
+  ringA.visible = i >= 1; ringB.visible = i >= 2; orbs[0].visible = orbs[1].visible = i >= 3; orbs[2].visible = orbs[3].visible = i >= 4;
+  gearMat.color.setRGB(S.glowC[0] * 0.55, S.glowC[1] * 0.55, S.glowC[2] * 0.55); setTrail(S.trail);
+  engineLight.color.setRGB(S.glowC[0] / 3, S.glowC[1] / 3, S.glowC[2] / 3);
+  if (!m) return;
+  m.pearl.color.copy(col(S.pearl)); m.pearl.metalness = S.metal; m.pearl.roughness = S.rough;
+  m.accent.color.copy(col(S.accent)); m.accent.emissive.copy(col(S.accent)).multiplyScalar(0.8); m.wing.color.copy(col(S.wing));
+  pilot.glowV.setRGB(S.glowV[0], S.glowV[1], S.glowV[2]); pilot.glowC.setRGB(S.glowC[0], S.glowC[1], S.glowC[2]);
+}
 
 // ---------- engine trails: two ribbons that follow the hero's path ----------
 var TN = 22, trailPos = new Float32Array(2 * TN * 2 * 3), trailCol = new Float32Array(2 * TN * 2 * 3), trailIdx = [], hist = [[], []];
@@ -1916,7 +1960,7 @@ var tgtC = 1, tgtR = 1, nextSpawn = 60, beamT = 8, alertT = 0, alertPri = 0, pop
 var sector = 0, breatherEnd = 0, mileAt = -9999, windF = 1, expoNow = 1, tintNow = new THREE.Vector3(1, 1, 1);
 var ev = { type: '', t: 0, dur: 0, pending: '', name: '', lead: 0, last: '' }, evCool = 26, stormT = 0;
 var pu = { on: false, kind: '', z: 0, c: 1, r: 1 }, lastPuDist = 0, forcePower = false, shield = false, invuln = 0, magnetT = 0;
-var run = { gates: 0, close: 0, maxStreak: 0, power: 0, beamsTop: 0, storm: 0 }, saidBest = false, missionT = 0, hints = [], lastMoveT = -9, WARN_T = 1.15;
+var lastStatus = '', run = { gates: 0, close: 0, maxStreak: 0, power: 0, beamsTop: 0, storm: 0 }, saidBest = false, missionT = 0, hints = [], lastMoveT = -9, WARN_T = 1.15;
 try { best = parseInt(localStorage.getItem('slipstream-city-best') || '0', 10) || 0; } catch (e) { best = 0; }
 
 // Difficulty by distance. Columns: metres, speed, seconds between slots, open cells per gate, haulers per hauler slot,
@@ -2017,9 +2061,9 @@ function renderMissions(el) {
 }
 
 function showBest() { $('best').textContent = 'Best ' + best + ' m'; }
-function alertMsg(text, secs, good, pri) {
+function alertMsg(text, secs, good, pri, sub) {
   pri = pri || 0; if (alertT > 0 && pri < alertPri) return;
-  var a = $('alert'); a.textContent = text; a.classList.toggle('good', !!good); a.classList.add('on'); alertT = secs; alertPri = pri;
+  var a = $('alert'); $('alertMain').textContent = text; $('alertSub').textContent = sub || ''; a.classList.toggle('good', !!good); a.classList.add('on'); alertT = secs; alertPri = pri;
 }
 function pop(text) { var p = $('pop'); p.textContent = text; p.classList.add('on'); popT = 1.0; }
 function bonus(n, label) {
@@ -2043,7 +2087,7 @@ function reset() {
   pilot.group.rotation.set(0, 0, 0); pilot.group.visible = true; flash.material.opacity = 0;
   $('dist').firstChild.nodeValue = '0'; $('cells').textContent = '0'; $('mult').textContent = 'x1'; $('pu').textContent = ''; $('pop').classList.remove('on');
   $('overPanel').classList.remove('on'); $('alert').classList.remove('on'); alertT = 0; showBest();
-  setSector(0, true); tierAt(0); fillMissions(); renderMissions($('startMissions')); $('startRank').textContent = rankLine();
+  setSector(0, true); setSuit(0); tierAt(0); fillMissions(); renderMissions($('startMissions')); $('startRank').textContent = rankLine();
 }
 function start() {
   audio(); if (state === 'dead') reset();
@@ -2154,7 +2198,7 @@ var TIPS = {
 function die(cause) {
   if (state !== 'play' || invuln > 0) return;
   if (shield) {
-    shield = false; invuln = 1.0; $('pu').textContent = ''; alertMsg('Shield spent', 1.2, true, 2); beep('square', 200, 800, 0.2, 0.08);
+    shield = false; invuln = 1.0; alertMsg('Shield spent', 1.4, false, 2, 'You are exposed again'); beep('square', 200, 800, 0.2, 0.08);
     for (var q = 0; q < 24; q++) spark(px, py, 0, rnd(-6, 6), rnd(-5, 7), rnd(-2, 8), rnd(0.3, 0.7));
     return;
   }
@@ -2184,7 +2228,7 @@ function move(dc, dr) {
 function togglePause() {
   if (state !== 'play') return;
   paused = !paused; $('btnPause').textContent = paused ? '>' : 'II'; $('btnPause').setAttribute('aria-label', paused ? 'Resume' : 'Pause');
-  if (paused) { $('alert').textContent = 'Paused'; $('alert').classList.add('on', 'good'); } else $('alert').classList.remove('on');
+  if (paused) { $('alertMain').textContent = 'Paused'; $('alertSub').textContent = 'Press P to carry on'; $('alert').classList.add('on', 'good'); } else $('alert').classList.remove('on');
   if (engGain) engGain.gain.value = 0;
 }
 function toggleSound() { soundOn = !soundOn; $('btnSound').textContent = 'SND ' + (soundOn ? 'on' : 'off'); if (!soundOn && engGain) engGain.gain.value = 0; }
@@ -2294,7 +2338,10 @@ function update(dt) {
     } else if (dist > 800 && !calm) { evCool -= dt; if (evCool <= 0) pickEvent(); }
     // milestones: a new sector, a short breather, and a little ceremony
     if (dist >= nextMile) {
-      mileAt = nextMile; breatherEnd = nextMile + 150; setSector(1 + (((nextMile / 1000) | 0) - 1) % 4);
+      mileAt = nextMile; breatherEnd = nextMile + 150; setSector(1 + (((nextMile / 1000) | 0) - 1) % 4, true);
+      var ns = Math.min(SUITS.length - 1, (nextMile / 1000) | 0), up = ns !== suit; if (up) setSuit(ns);
+      alertMsg(nextMile + ' m  ' + SECTORS[sector].n, 2.8, true, 3, up ? 'Suit upgrade: ' + SUITS[ns].n : 'Sector ' + ((nextMile / 1000) | 0) + ' cleared');
+      for (k = 0; k < 30; k++) spark(px, py, 0, rnd(-7, 7), rnd(-5, 8), rnd(-1, 9), rnd(0.5, 1.1));
       beep('sine', 660, 990, 0.25, 0.05); setTimeout(function () { beep('sine', 990, 1320, 0.3, 0.05); }, 160);
       for (k = 0; k < 20; k++) spark(px, py, 0, rnd(-5, 5), rnd(-2, 7), rnd(2, 10), rnd(0.4, 0.9));
       nextMile += 1000;
@@ -2303,7 +2350,7 @@ function update(dt) {
     missionT -= dt; if (missionT <= 0) { missionT = 0.3; if (streak > run.maxStreak) run.maxStreak = streak; checkMissions(); }
     while (hints.length && dist >= hints[0].d) { (function (id) { $(id).classList.add('hint'); setTimeout(function () { $(id).classList.remove('hint'); }, 2800); })(hints.shift().id); }
     if (invuln > 0) invuln -= dt;
-    if (magnetT > 0) { magnetT -= dt; $('pu').textContent = magnetT > 0 ? 'MAGNET ' + Math.ceil(magnetT) : ''; }
+    if (magnetT > 0) magnetT -= dt;
   }
 
   // gates
@@ -2351,6 +2398,10 @@ function update(dt) {
   for (i = 0; i < NS; i++) {
     if (sOn[i]) {
       sZ[i] += dz;
+      if (magnetT > 0 && state === 'play' && sZ[i] > -70) {                 // the magnet visibly drags shards across to the hero
+        var mk = Math.min(1, dt * (2.5 + 7 * clamp((sZ[i] + 70) / 70, 0, 1)));
+        sX[i] += (px - sX[i]) * mk; sY[i] += (py - sY[i]) * mk; sZ[i] += 22 * dt;
+      }
       if (state === 'play' && sZ[i] > -1.2 && sZ[i] < 1.4 && (magnetT > 0 || (Math.abs(sX[i] - px) < 1.35 && Math.abs(sY[i] - py) < 1.25))) {
         sOn[i] = 0; streak++; mult = Math.min(5, 1 + ((streak / 8) | 0)); shards += mult * (ev.type === 'tailwind' ? 2 : 1);
         $('cells').textContent = shards; $('mult').textContent = 'x' + mult;
@@ -2372,11 +2423,24 @@ function update(dt) {
     pu.z += dz; puMesh.position.set(LX[pu.c], LY[pu.r], pu.z); puMesh.rotation.y += dt * 2.2; puRing.rotation.x += dt * 1.7;
     if (state === 'play' && pu.z > -1.3 && pu.z < 1.5 && blockedAt(pu.c, pu.r)) {
       pu.on = false; puMesh.visible = false; run.power++; beep('sine', 523, 1047, 0.25, 0.07);
-      if (pu.kind === 'shield') { shield = true; $('pu').textContent = 'SHIELD'; alertMsg('Shield up: one free hit', 1.6, true, 1); }
-      else { magnetT = 8; alertMsg('Magnet: shards come to you', 1.6, true, 1); }
+      if (pu.kind === 'shield') { shield = true; alertMsg('Shield up', 2, true, 2, 'One free hit'); }
+      else { magnetT = 8; alertMsg('Magnet on', 2, true, 2, 'Shards fly to you for 8 seconds'); }
     } else if (pu.z > Z_GONE) { pu.on = false; puMesh.visible = false; }
   }
   bubble.visible = state === 'play' && (shield || (invuln > 0 && Math.sin(time * 30) > 0)); bubble.position.set(px, py, 0);
+  aura.visible = state === 'play' && magnetT > 0;
+  if (aura.visible) { var as = 1 - ((time * 1.4) % 1) * 0.55; aura.scale.set(as, as, 1); aura.position.set(px, py, 0.2); aura.material.opacity = 0.25 + 0.6 * ((time * 1.4) % 1); }
+  // flight gear and the status line
+  gear.visible = state !== 'dead'; ringA.rotation.z += dt * 1.3; ringB.rotation.z -= dt * 0.9; ringB.rotation.x = 0.45 * Math.sin(time * 0.9);
+  for (k = 0; k < 4; k++) { var oa = time * 2.6 + k * Math.PI / 2 * (suit >= 4 ? 1 : 2); orbs[k].position.set(Math.cos(oa) * 1.6, 0.05 + Math.sin(oa) * 1.15, 0.35); }
+  if (suit === 4 && pilot.mats) {                                           // the last rig cycles through every colour
+    tmpCol.setHSL((time * 0.12) % 1, 1, 0.55);
+    pilot.mats.accent.color.copy(tmpCol); pilot.mats.accent.emissive.copy(tmpCol).multiplyScalar(0.8);
+    pilot.glowV.copy(tmpCol).multiplyScalar(3); gearMat.color.copy(tmpCol).multiplyScalar(1.5);
+  }
+  var stt = (shield ? '<span>SHIELD</span>' : '') + (magnetT > 0 ? '<span>MAGNET ' + Math.ceil(magnetT) + '</span>' : '') +
+            (state === 'play' && ev.type ? '<span class="ev">' + ev.name.toUpperCase() + ' ' + Math.max(0, Math.ceil(ev.dur - ev.t)) + '</span>' : '');
+  if (stt !== lastStatus) { lastStatus = stt; $('status').innerHTML = stt; }
   if (popT > 0) { popT -= dt; if (popT <= 0) $('pop').classList.remove('on'); }
   var sd = SECTORS[sector], te = 1 - Math.exp(-1.5 * dt);
   tintNow.x += (sd.tint[0] - tintNow.x) * te; tintNow.y += (sd.tint[1] - tintNow.y) * te; tintNow.z += (sd.tint[2] - tintNow.z) * te;

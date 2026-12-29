@@ -16,7 +16,7 @@ The whole game is one file, `index.html`. Open it in a current browser, or host 
 
 - Green outlines mark the open cells in each gate. Red chevron panels are solid.
 - Gold shards lead to an open cell and build a multiplier up to x5.
-- Every 1,000 m opens a new sector with its own colour mood and a small rule twist, followed by a short breather.
+- Every 1,000 m opens a new sector with its own colour mood and a small rule twist, followed by a short breather. Each milestone also upgrades your suit: new colours, and flight gear such as halo rings and orbiting drones.
 - Surprise events (Shard rush, Hauler convoy, Tailwind, Beam storm, Lockdown, Supply drop) and two power-ups (Shield, Magnet) turn up along the way.
 - Three missions are active at a time. Finishing them earns stars and raises your rank. Progress is saved in your browser only.
 

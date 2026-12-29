@@ -566,5 +566,5 @@ function buildPilot(THREE, col, hot) {
   }
 
   update(0.016, { time: 0, bank: 0, pitch: 0, boost: 0.5, alive: true });
-  return { group: group, update: update, nozzles: nozzles };
+  return { group: group, update: update, nozzles: nozzles, mats: M, glowV: baseGlowV, glowC: baseGlowC };
 }
