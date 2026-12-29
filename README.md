@@ -1,5 +1,7 @@
 # Slipstream City
 
+![Gameplay preview](media/preview.gif)
+
 A 3D endless runner that plays in the browser. You fly a winged courier into the screen through a twilight megacity, shifting between a three by three grid of lanes to slip through energy gates, dodge cargo haulers and strike beams, and collect gold shards.
 
 **Coded and contributed by Mohit Jain, with help from Claude.**
@@ -38,6 +40,10 @@ The whole game is one file, `index.html`. Open it in a current browser, or host 
 cd src
 python3 build.py
 ```
+
+## Checks
+
+Every push and pull request runs the **Checks** workflow: the build is reproduced from `src/`, the script is parsed, the source is scanned for secrets, and a headless browser plays the game for a few seconds. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
